@@ -1,4 +1,6 @@
 ---
+# Se ofrece a los buscadores: ver filters/robots.lua.
+indexar: true
 title: "Índice A–Z"
 description: "Todos los términos del glosario, ordenados alfabéticamente."
 toc: false

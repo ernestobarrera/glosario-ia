@@ -1,4 +1,6 @@
 ---
+# Se ofrece a los buscadores: ver filters/robots.lua.
+indexar: true
 title: "Empieza aquí"
 description: "Doce fichas en cinco preguntas, en el orden en que se usa una herramienta: qué es, para qué sirve, cómo se pide, cómo se comprueba y de qué se responde."
 toc: false

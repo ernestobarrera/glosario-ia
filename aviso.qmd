@@ -1,4 +1,6 @@
 ---
+# Se ofrece a los buscadores: ver filters/robots.lua.
+indexar: true
 title: "Qué es esto y cómo se cita"
 description: "Procedencia, límites, licencia y forma de citar el glosario."
 toc: false
@@ -18,6 +20,11 @@ El glosario avanza ficha a ficha, no en bloque. Cada una lleva dos marcas visibl
 
 La etiqueta `revisada` no garantiza vigencia indefinida. Las herramientas, técnicas
 y organizaciones necesitan ciclos de revisión más breves que los conceptos.
+
+Solo las fichas revisadas y las páginas de entrada se ofrecen a los buscadores.
+Los borradores se pueden consultar desde el propio glosario, pero piden a los
+buscadores que no los muestren en sus resultados, para que nadie llegue a ellos
+sin ver antes en qué estado están.
 
 ## Procedencia del contenido
 

@@ -1373,6 +1373,71 @@ if ($htmlPortada -notmatch '<a href="\./index\.html\?tour=1"[^>]*class="quarto-n
   Registrar-Error "index.html: falta en la barra el icono que abre la guia de uso (tools, index.html?tour=1)"
 }
 
+# Indexacion en buscadores, por pagina.
+#
+# filters/robots.lua marca `noindex, follow` todo lo que no sea una ficha
+# revisada o una pagina con `indexar: true`, y herramientas/sitemap_indexable.py
+# saca esas paginas del sitemap. Lo que se protege es asimetrico: un borrador
+# indexado expone a terceros, fuera de contexto, contenido sanitario que el
+# propio glosario declara sin revisar; una revisada sin indexar solo pierde
+# visibilidad. Las dos cosas se comprueban, y tambien que no reaparezca el
+# `nofollow` global, que impedia al buscador llegar a las revisadas.
+$patronNoindex = '<meta\s+name="robots"\s+content="[^"]*\bnoindex\b'
+$indexablesEsperadas = @{}
+$excluidasEsperadas = @{}
+foreach ($ficha in $fichas) {
+  $rel = "terminos/$($ficha.Archivo.BaseName).html"
+  if ([string]$ficha.Meta["estado"] -eq "revisada") { $indexablesEsperadas[$rel] = $true }
+  else { $excluidasEsperadas[$rel] = $true }
+}
+$paginasSueltas = @(Get-ChildItem -LiteralPath $raiz -Filter "*.qmd" -File | Where-Object { -not $_.Name.StartsWith("_") }) +
+  @(Get-ChildItem -LiteralPath $carpetaAtlas -Filter "*.qmd" -File)
+foreach ($archivo in $paginasSueltas) {
+  $prefijo = if ($archivo.DirectoryName -eq $carpetaAtlas) { "atlas/" } else { "" }
+  $rel = "$prefijo$($archivo.BaseName).html"
+  $texto = Get-Content -LiteralPath $archivo.FullName -Encoding UTF8 -Raw
+  $frontmatter = [regex]::Match($texto, "\A---\s*\r?\n([\s\S]*?)\r?\n---").Groups[1].Value
+  if ($frontmatter -match '(?m)^indexar:\s*true\s*$') { $indexablesEsperadas[$rel] = $true }
+  else { $excluidasEsperadas[$rel] = $true }
+}
+
+$rutaSitemap = Join-Path $carpetaSitio "sitemap.xml"
+$enSitemap = @{}
+if (-not (Test-Path -LiteralPath $rutaSitemap)) {
+  Registrar-Error "_site/sitemap.xml no existe; ejecuta primero quarto render"
+}
+else {
+  $baseSitio = [regex]::Match(
+    (Get-Content -LiteralPath (Join-Path $raiz "_quarto.yml") -Encoding UTF8 -Raw),
+    '(?m)^\s*site-url:\s*"?([^"\s]+)"?\s*$'
+  ).Groups[1].Value.TrimEnd("/") + "/"
+  foreach ($loc in [regex]::Matches((Get-Content -LiteralPath $rutaSitemap -Encoding UTF8 -Raw), '<loc>\s*([^<]+?)\s*</loc>')) {
+    $url = $loc.Groups[1].Value
+    if (-not $url.StartsWith($baseSitio)) { continue }
+    $rel = $url.Substring($baseSitio.Length)
+    if ($rel -eq "" -or $rel.EndsWith("/")) { $rel += "index.html" }
+    $enSitemap[$rel] = $true
+  }
+}
+
+foreach ($rel in @($indexablesEsperadas.Keys) + @($excluidasEsperadas.Keys)) {
+  $rutaHtml = Join-Path $carpetaSitio $rel
+  if (-not (Test-Path -LiteralPath $rutaHtml)) { continue }
+  $cabeza = (Get-Content -LiteralPath $rutaHtml -Encoding UTF8 -Raw) -split "</head>", 2 | Select-Object -First 1
+  $conNoindex = $cabeza -match $patronNoindex
+  if ($cabeza -match '<meta\s+name="robots"\s+content="[^"]*\bnofollow\b') {
+    Registrar-Error "$rel`: lleva nofollow; los buscadores no llegarian a las fichas que enlaza"
+  }
+  if ($indexablesEsperadas.ContainsKey($rel)) {
+    if ($conNoindex) { Registrar-Error "$rel`: deberia indexarse y lleva noindex" }
+    if (-not $enSitemap.ContainsKey($rel)) { Registrar-Error "$rel`: deberia indexarse y falta en sitemap.xml" }
+  }
+  else {
+    if (-not $conNoindex) { Registrar-Error "$rel`: no es una ficha revisada ni declara indexar: true, y no lleva noindex" }
+    if ($enSitemap.ContainsKey($rel)) { Registrar-Error "$rel`: lleva noindex y sigue en sitemap.xml" }
+  }
+}
+
 if ($errores.Count -gt 0) {
   Write-Host "VALIDACION FALLIDA ($($errores.Count) errores)" -ForegroundColor Red
   foreach ($errorValidacion in $errores) {
@@ -1406,6 +1471,7 @@ foreach ($guia in $guias) {
   Write-Host "  Guia de uso $($guia.Id): $($guia.Pasos.Count) pasos, $conDestino destinos presentes en $($htmlGuiaPorPagina[$guia.Pagina].Count) paginas"
 }
 Write-Host "  Estado renderizado: OK"
+Write-Host "  Indexacion: $($indexablesEsperadas.Count) paginas para buscadores y en el sitemap, $($excluidasEsperadas.Count) con noindex y fuera de el"
 Write-Host "  Fechas, taxonomia, enlaces y citas: OK"
 Write-Host "  Modelo de datos: esquema.lock.yml sha $($lock['esquema-sha']) ($($seccionesObligatorias.Count) secciones obligatorias)"
 

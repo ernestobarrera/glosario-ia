@@ -17,6 +17,11 @@ Cada ficha avanza de forma independiente:
 - `revisada`: contenido y bibliografía examinados por una persona;
 - `date-modified`: fecha real de la última revisión de contenido.
 
+Solo se ofrecen a los buscadores las fichas `revisada` y las páginas que
+declaran `indexar: true`; el resto lleva `noindex, follow` y queda fuera del
+sitemap (`filters/robots.lua`, comprobado por `validar.ps1`). Pasar una ficha
+a `revisada` la abre a los buscadores sin otro cambio.
+
 La etiqueta `revisada` no garantiza vigencia indefinida. Las herramientas,
 técnicas y organizaciones pueden necesitar ciclos de revisión más breves que
 los conceptos.
