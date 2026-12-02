@@ -1,4 +1,6 @@
 ---
+# Se ofrece a los buscadores: ver filters/robots.lua.
+indexar: true
 title: "Qué cambia cuando usamos la IA"
 description: "Fichas en orden sobre lo que cambia en quien usa la IA y en la organización que la adopta: qué se delega, cuándo se confía, quién controla y cómo cambia el trabajo."
 toc: false

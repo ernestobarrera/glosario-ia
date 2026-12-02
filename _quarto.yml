@@ -14,6 +14,8 @@ project:
     watch-inputs: true
   # Lee el filtro de pubmed-filters antes de cada render (ver busqueda-pubmed).
   pre-render: herramientas/filtro_pubmed.py
+  # Saca del sitemap las paginas que filters/robots.lua marca noindex.
+  post-render: herramientas/sitemap_indexable.py
 
 website:
   title: "Glosario IA"
@@ -96,6 +98,8 @@ filters:
   - filters/recorridos.lua
   - filters/sinonimos.lua
   - filters/estado.lua
+  # Indexacion por pagina: solo fichas revisadas y paginas con `indexar: true`.
+  - filters/robots.lua
   - filters/matices.lua
   - filters/temas.lua
   # Antes que atlas.lua: la busqueda queda tras las referencias y la lamina del
@@ -108,7 +112,6 @@ format:
   html:
     include-in-header:
       - text: |
-          <meta name="robots" content="noindex, nofollow">
           <link rel="preconnect" href="https://fonts.googleapis.com">
           <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
           <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">

@@ -1,4 +1,6 @@
 ---
+# Se ofrece a los buscadores: ver filters/robots.lua.
+indexar: true
 title: "Temas"
 description: "Explora las fichas mediante una taxonomía controlada."
 toc: true
