@@ -19,6 +19,9 @@ Las fichas definen cada concepto por separado. El atlas reúne varios conceptos
 en una sola estructura visual cuando las relaciones, las secuencias o los
 conflictos se entienden mejor de un vistazo. Cada lámina se clasifica con los
 temas de la taxonomía común del glosario y puede pertenecer a más de uno.
+Las láminas se generan con un modelo de generación de imágenes a partir de un
+encargo del autor y se revisan después; su licencia y su origen se explican en
+el [aviso](aviso.qmd#licencia-atribución-y-derechos-de-terceros).
 
 ::: {#laminas .lista-de-atlas}
 :::
