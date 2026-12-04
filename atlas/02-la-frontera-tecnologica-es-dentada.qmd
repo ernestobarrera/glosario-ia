@@ -6,6 +6,7 @@ categories:
   - "Seguridad y riesgos"
 date-modified: 2026-09-26
 image: ../assets/atlas/la-frontera-tecnologica-es-dentada.png
+image-alt: "Lámina 02: La frontera tecnológica es dentada"
 page-layout: full
 format:
   html:

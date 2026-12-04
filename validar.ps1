@@ -606,7 +606,7 @@ foreach ($slugConRuta in $rutasPubmed.Keys) {
 # fichas. Se validan aparte porque no deben heredar aliases, sinonimos, estado,
 # tipo ni la estructura editorial obligatoria de un termino.
 $laminas = @()
-$camposObligatoriosLamina = @("title", "description", "categories", "date-modified", "image")
+$camposObligatoriosLamina = @("title", "description", "categories", "date-modified", "image", "image-alt")
 
 if (-not (Test-Path -LiteralPath $carpetaAtlas)) {
   Registrar-Error "falta la carpeta atlas"
@@ -817,6 +817,14 @@ else {
     $rutaEsperada = "atlas/$($lamina.Archivo.BaseName).html"
     if ($htmlAtlas.IndexOf($rutaEsperada, [StringComparison]::Ordinal) -lt 0) {
       Registrar-Error "atlas.html: falta el enlace a '$rutaEsperada'"
+    }
+  }
+
+  # Cada miniatura es un enlace cuyo unico contenido es la imagen: sin alt, el
+  # lector de pantalla lo anuncia vacio o por el nombre del fichero.
+  foreach ($miniatura in [regex]::Matches($htmlAtlas, '<img[^>]*class="thumbnail-image"[^>]*>')) {
+    if ($miniatura.Value -notmatch '\salt="[^"]+"') {
+      Registrar-Error "atlas.html: miniatura sin texto alternativo: $($miniatura.Value)"
     }
   }
 }

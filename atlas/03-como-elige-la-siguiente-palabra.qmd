@@ -6,6 +6,7 @@ categories:
   - "Fundamentos"
 date-modified: 2026-09-26
 image: ../assets/atlas/como-elige-la-siguiente-palabra.png
+image-alt: "Lámina 03: Cómo elige la siguiente palabra"
 page-layout: full
 format:
   html:
