@@ -6,6 +6,7 @@ categories:
   - "Seguridad y riesgos"
 date-modified: 2026-10-02
 image: ../assets/atlas/el-problema-del-ritmo.png
+image-alt: "Lámina 06: El problema del ritmo"
 page-layout: full
 format:
   html:

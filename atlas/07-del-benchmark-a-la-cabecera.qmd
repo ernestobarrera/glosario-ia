@@ -6,6 +6,7 @@ categories:
   - "Fundamentos"
 date-modified: 2026-10-20
 image: ../assets/atlas/del-benchmark-a-la-cabecera.png
+image-alt: "Lámina 07: Del benchmark a la cabecera"
 page-layout: full
 format:
   html:

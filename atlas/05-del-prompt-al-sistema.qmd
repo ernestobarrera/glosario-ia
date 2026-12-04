@@ -6,6 +6,7 @@ categories:
   - "Modelos de lenguaje"
 date-modified: 2026-09-30
 image: ../assets/atlas/del-prompt-al-sistema.png
+image-alt: "Lámina 05: Del prompt al sistema"
 page-layout: full
 format:
   html:

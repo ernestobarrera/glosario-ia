@@ -6,6 +6,7 @@ categories:
   - "IA agéntica"
 date-modified: 2026-09-26
 image: ../assets/atlas/cuando-cumplir-el-objetivo-es-el-problema.png
+image-alt: "Lámina 01: Cuando cumplir el objetivo es el problema"
 page-layout: full
 format:
   html:

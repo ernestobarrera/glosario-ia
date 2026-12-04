@@ -6,6 +6,7 @@ categories:
   - "Seguridad y riesgos"
 date-modified: 2026-09-26
 image: ../assets/atlas/fiel-a-la-fuente-fiel-al-mundo.png
+image-alt: "Lámina 04: Fiel a la fuente, fiel al mundo"
 page-layout: full
 format:
   html:
