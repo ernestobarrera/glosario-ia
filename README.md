@@ -55,5 +55,7 @@ relaciones internas se verifican antes de publicar.
 ## Licencia
 
 Los textos originales se ofrecen bajo
-[Creative Commons Atribución 4.0 Internacional](LICENSE). Las obras citadas,
+[Creative Commons Atribución 4.0 Internacional](LICENSE), igual que las láminas
+del Atlas visual, generadas con un modelo de generación de imágenes a partir de
+un encargo del autor y revisadas después. Las obras citadas,
 marcas y materiales de terceros conservan sus propios derechos.

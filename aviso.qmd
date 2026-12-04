@@ -44,7 +44,12 @@ Los textos originales se ofrecen bajo
 pueden reutilizarse, incluso con fines comerciales, conservando la atribución,
 enlazando la licencia e indicando si se han hecho cambios.
 
-Esa licencia cubre **solo los textos originales de este glosario**. Las obras citadas,
+Las láminas del [Atlas visual](atlas.qmd) se generaron con un modelo de generación de
+imágenes a partir de un encargo redactado por el autor, que fija su contenido, cifras,
+textos y composición, y después se revisaron y retocaron. Se ofrecen bajo la misma
+licencia, en la medida en que existan derechos sobre ellas.
+
+Esa licencia cubre **solo los textos originales y las láminas de este glosario**. Las obras citadas,
 las marcas y cualquier material de terceros conservan sus propios derechos: la
 bibliografía es atribución, no permiso de reproducción. Si necesita reutilizar un
 material ajeno mencionado aquí, acuda a su fuente y a sus condiciones.
